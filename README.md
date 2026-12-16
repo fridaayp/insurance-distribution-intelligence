@@ -1,121 +1,148 @@
 # Insurance Distribution Intelligence
 
-An interactive portfolio project for business development, strategic partnerships, distribution strategy, and commercial analytics.
+**Turning partner distribution data into decisions: who is behind target, why it matters, and what to do next.**
 
-[🚀 Launch Live Dashboard](https://fridaayp-insurance-distribution-intelligence-app-f2ueqo.streamlit.app/)
+[![Tests](https://github.com/fridaayp/insurance-distribution-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/fridaayp/insurance-distribution-intelligence/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-1F5BD8)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68%2B-1F5BD8)
+![Data](https://img.shields.io/badge/data-100%25%20synthetic-7B8BA1)
 
-[💻 View Source Code](https://github.com/fridaayp/insurance-distribution-intelligence)
+[🚀 Launch the live dashboard](https://fridaayp-insurance-distribution-intelligence-app-f2ueqo.streamlit.app/) · [💼 Portfolio](https://fridaayp.github.io/fridaayp/) · [💻 Source code](https://github.com/fridaayp/insurance-distribution-intelligence)
 
-## Dashboard Preview
+![Dashboard tour](docs/demo.gif)
 
-![Insurance Distribution Intelligence dashboard](dashboard-overview.png)
+> **Data disclaimer:** every partner, figure and result in this project is synthetic. Nothing represents the actual performance of any insurer, bank or business.
 
-Insurance Distribution Intelligence is a Streamlit dashboard designed to explore how a distribution leader might monitor partner performance, compare premium production against targets, identify signals that merit investigation, and prioritize follow-up actions.
+## At a glance
 
-**Data disclaimer:** The bundled dataset is entirely synthetic. Partner names, metrics, and results are fictional and must not be interpreted as actual performance from any insurer or business.
+| | |
+|---|---|
+| **Scope** | 12 fictional partners · 5 distribution channels · 21 months (Jan 2025 – Sep 2026) |
+| **Pages** | Executive Overview · Performance Analysis · Partnership Intelligence · Partner Profile · Machine Learning · Project Management |
+| **Decision support** | Auto-generated insights, rule-based alerts, grouped recommended actions, one-page executive summary |
+| **Forecasting** | Random Forest next-month premium forecast, validated against a last-month baseline (≈20% lower error on held-out months) |
+| **Quality** | Input validation, 29 unit tests, GitHub Actions CI |
 
-## Business Questions
+## Business questions
 
-- Are distribution partners meeting premium targets?
-- Which partners and channels contribute most to written premium?
-- How are premium production and target attainment changing over time?
-- What signals may warrant a partner performance review?
-- Which follow-up actions should be considered based on transparent, configurable rules?
+- Are distribution partners and channels meeting premium targets, and how does this compare with the previous period and the previous year?
+- Which partners and channels drive premium, and how concentrated is the portfolio?
+- Which partners need attention, from low attainment, sharp monthly drops or weak persistency?
+- What should be reviewed first, and on what evidence?
+- What does next month look like, and how far can the forecast be trusted?
 
-## Key Capabilities
+## What each page does
 
-- Executive KPI overview: Written premium, target attainment, leads, policy conversion, and mean row persistency.
-- Performance monitoring: Monthly actual-versus-target trends and partner contribution analysis.
-- Partner scorecards: Compare partner performance using consistent metrics.
-- Rule-based alerts: Flag cumulative underperformance and sharp month-over-month premium declines for investigation.
-- Decision-support recommendations: Display rule-based next steps and their rationale.
-- Interactive filters: Explore results by partner, distribution channel, reporting period, and underperformance threshold.
-- Exportable analysis: Download filtered data and analysis outputs as CSV.
-- Quality controls: Input-data validation, unit tests, and a GitHub Actions workflow that runs tests on pushes and pull requests.
+| Page | Purpose |
+|---|---|
+| **Executive Overview** | KPI cards with previous-period and previous-year comparisons, three auto-generated insights, premium-vs-target trend, channel attainment, top partners, shortfall priority, recommended actions, and a **downloadable one-page executive summary** (HTML, print to PDF). |
+| **Performance Analysis** | Tabs for premium, new business (conversion), productivity (policies per 100 leads), persistency (against the 78% review floor) and channel mix over time. |
+| **Partnership Intelligence** | Partner performance matrix, top partners, full scorecard, partners below threshold and monthly-drop alerts, with a link to the partner profile. |
+| **Partner Profile** | Everything about one partner: status, rank, KPIs against the portfolio, monthly trend and attainment, alerts with actions, and its own next-month forecast. |
+| **Machine Learning** | Next-month premium forecast by partner, model error vs baseline, biggest expected moves, methodology and limitations. |
+| **Project Management** | Illustrative initiative portfolio: execution progress, risk profile, attention queue, editable tracker and decision log. |
 
-## Dataset
+Global filters (partner, channel, period, underperformance threshold) apply to every page, and each page has its own URL that can be shared.
 
-File: data/synthetic_distribution_performance.csv
+<table>
+<tr>
+<td><img src="docs/screenshots/partnership-intelligence.png" alt="Partnership Intelligence"></td>
+<td><img src="docs/screenshots/partner-profile.png" alt="Partner Profile"></td>
+</tr>
+<tr>
+<td align="center">Partnership Intelligence</td>
+<td align="center">Partner Profile</td>
+</tr>
+</table>
 
-The dataset contains monthly observations for 12 fictional partners across 21 months, from January 2025 to September 2026. Fields include reporting month, partner, channel, target premium, actual premium, leads, policies issued, and persistency rate.
+## Metric definitions
 
-## Metric Definitions
+- **Premium attainment:** total actual premium ÷ total target premium.
+- **Premium shortfall:** target − actual; shown as a *surplus* when actual exceeds target.
+- **Policy conversion:** total policies issued ÷ total leads.
+- **Persistency:** unweighted mean of monthly row-level persistency rates.
+- **Underperformance alert:** cumulative partner attainment below the selected threshold (default 85%).
+- **Monthly drop alert:** partner premium down at least 30% versus the immediately preceding calendar month. Months with missing observations are not treated as consecutive, and no change is calculated when the previous month's premium is zero.
+- **Comparisons:** the previous period has the same length and ends the month before the selection; the previous year is the same months one year earlier. A comparison is shown only when every month of that window has data.
 
-- Premium target attainment: Total actual premium divided by total target premium.
-- Policy conversion: Total policies issued divided by total leads.
-- Average persistency: Unweighted mean of row-level persistency rates in the selected sample.
-- Underperformance alert: Flags a partner when cumulative premium attainment falls below the selected threshold.
-- Monthly anomaly alert:  Flags a partner's premium decline of at least 30% compared with the immediately preceding calendar month. Months with missing    observations are not treated as consecutive, and percentage changes are not calculated when the previous month's premium is zero.
+Insights, alerts and recommendations are transparent rules that prompt investigation; they are not proof of cause. In production, KPI definitions would be agreed with Distribution, Finance and Actuarial stakeholders, data lineage and quality checks strengthened, and persistency weighted by cohort or exposure.
 
-Alerts are investigation prompts, not proof of cause. In a production environment, KPI definitions should be agreed with Distribution, Finance, and Actuarial stakeholders. Data lineage and quality checks should be strengthened, and persistency may need cohort- or exposure-weighted treatment depending on the business definition.
+## Forecasting approach
 
-## Technology Stack
+- One Random Forest regression per partner (200 trees, max depth 4).
+- Features: premium lagged 1, 2 and 3 months, trailing three-month mean, calendar month.
+- Evaluation: each partner's last three months held out, one-step-ahead predictions, compared with "repeat last month" using mean absolute error.
+- Limitations: synthetic data, short history, no external drivers, no uncertainty intervals.
 
-- Python
-- pandas
-- Streamlit
-- Plotly
-- unittest
-- GitHub Actions
+## Run locally
 
-## Run Locally
+Requires Python 3.10 or newer.
 
-Requires Python 3.10 or newer and the packages listed in requirements.txt.
+```bash
+git clone https://github.com/fridaayp/insurance-distribution-intelligence.git
+```
 
-1. Clone or download this repository.
-2. Open a terminal in the project folder and create a virtual environment:
+```bash
+cd insurance-distribution-intelligence
+```
 
-   python -m venv .venv
-   
-3. Activate the environment.
+```bash
+python -m venv .venv
+```
 
-    ### Windows PowerShell
-   
-   .venv\Scripts\Activate.ps1
-   
-   ### macOS/Linux
-   
-   source .venv/bin/activate
+Activate the environment: `source .venv/bin/activate` on macOS/Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell.
 
-4. Install dependencies and launch the app:
-   
-   pip install -r requirements.txt
-   streamlit run app.py
+```bash
+pip install -r requirements.txt
+```
 
-5. Open the local URL displayed in the terminal.
+```bash
+streamlit run app.py
+```
 
-## Run Tests
+Run the tests:
 
-Install the project dependencies, then run:
-
+```bash
 python -m unittest discover -s tests -v
+```
 
-The test suite covers core analytics behavior, data preparation, and alert logic. GitHub Actions is configured to run tests automatically on pushes and pull requests.
+## Project structure
 
-## Project Structure
+```text
+app.py                      Entry point: page config, navigation, sidebar, footer
+.streamlit/config.toml      Theme (colours, sidebar, chart palette)
+src/
+  analytics.py              Data validation, KPIs, scorecards, alerts, recommendations
+  comparisons.py            Previous-period / previous-year windows and deltas
+  insights.py               Auto-generated insight sentences
+  report.py                 One-page executive summary export
+  context.py                Filter state and cached analytics shared by pages
+  ml/forecasting.py         Random Forest forecast and baseline evaluation
+  ui/theme.py               Design tokens, channel colours, Plotly template, CSS
+  ui/components.py          KPI cards, insight cards, action cards, headers
+  ui/formatting.py          Rupiah and percentage formatting
+  ui/sidebar.py             Brand, navigation and global filters
+  views/                    One module per page
+tests/                      Unit tests (analytics, forecasting, insights, report)
+data/                       Synthetic dataset
+docs/                       Screenshots and demo GIF
+```
 
-- app.py : Streamlit dashboard
-- src/analytics.py : Analytics functions
-- data/synthetic_distribution_performance.csv : Synthetic dataset
-- tests/test_analytics.py : Unit tests
-- .github/workflows/tests.yml : Automated testing
-- requirements.txt : Dependencies
-- README.md : Project documentation
-- LICENSE : License
+## Technology
 
-## Future Improvements
+Python · pandas · Streamlit · Plotly · scikit-learn · unittest · GitHub Actions
 
-Potential extensions include CSV upload with schema validation, configurable KPI definitions, partner business review exports, and additional monitoring rules. Any connection to real business data should only be added with appropriate authorization and privacy safeguards.
+## Portfolio positioning
 
-## Portfolio Positioning
+This project shows how distribution performance data can become structured partner monitoring and decision support:
 
-This project demonstrates how distribution performance data can be translated into structured partner monitoring and decision support.
+- **Partnership and distribution strategy:** partner scorecards, channel contribution, target-attainment monitoring.
+- **Commercial analytics:** KPI definitions, period comparisons, trends, rule-based anomaly detection, forecasting.
+- **Decision support:** prioritized, explainable actions and an executive summary ready to share.
+- **Execution:** modular code, data validation, automated tests and CI.
 
-It brings together:
+**Scope and limitations:** a portfolio prototype built entirely on synthetic data. It demonstrates analytical design and implementation, not validated business outcomes. No real revenue uplift, cost saving or insurer performance is claimed.
 
-- Partnership and distribution strategy: Partner scorecards, channel contribution, and target-attainment monitoring.
-- Commercial analytics: KPI definitions, monthly performance trends, and rule-based anomaly detection.
-- Business decision support: Prioritized action signals with transparent, explainable rules.
-- Project execution: Data validation, automated tests, version control, and an interactive dashboard.
+## Possible extensions
 
-Scope and limitations: This is a portfolio prototype built entirely with synthetic data. It demonstrates analytical design and implementation, not validated business outcomes or production deployment. No real-world revenue uplift, cost savings, or insurer performance is claimed.
+CSV upload with schema validation, configurable KPI rules, partner business-review exports, and forecast uncertainty intervals. Any connection to real business data would require proper authorization and privacy safeguards.
